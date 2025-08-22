@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pessoa {
+  idpessoa  Int              @id @default(autoincrement())
+  nome      String
+  email     String           @unique
+  carros    PessoaPorCarro[]
+  telefones Telefone[]
+
+  @@map("pessoa")
+}
+
+model Carro {
+  idcarro Int              @id @default(autoincrement())
+  modelo  String
+  marca   String
+  ano     Int
+  pessoas PessoaPorCarro[]
+
+  @@map("carro")
+}
+
+model PessoaPorCarro {
+  idpessoa Int
+  idcarro  Int
+
+  pessoa Pessoa @relation(fields: [idpessoa], references: [idpessoa])
+  carro  Carro  @relation(fields: [idcarro], references: [idcarro])
+
+  @@unique([idpessoa, idcarro])
+  @@map("pessoa_por_carro")
+}
+
+model Telefone {
+  idtelefone Int    @id @default(autoincrement())
+  idpessoa   Int
+  numero     String
+
+  pessoa Pessoa @relation(fields: [idpessoa], references: [idpessoa])
+
+  @@map("telefone")
+}

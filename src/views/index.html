@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestão Pessoas & Carros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Gestão de Pessoas e Carros</h1>
+
+  <nav>
+    <button class="tab-btn active" data-tab="pessoa">Cadastrar Pessoa</button>
+    <button class="tab-btn" data-tab="carro">Cadastrar Carro</button>
+    <button class="tab-btn" data-tab="associacoes">Associações</button>
+  </nav>
+
+  <main>
+    <section id="pessoa" class="tab-content active">
+      <h2>Cadastrar Pessoa</h2>
+      <form id="formPessoa">
+        <input type="text" id="nome" placeholder="Nome" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <button type="submit">Cadastrar Pessoa</button>
+      </form>
+    </section>
+
+    <section id="carro" class="tab-content">
+      <h2>Cadastrar Carro</h2>
+      <form id="formCarro">
+        <input type="text" id="modelo" placeholder="Modelo" required />
+        <input type="text" id="marca" placeholder="Marca" required />
+        <input type="number" id="ano" placeholder="Ano" required />
+        <button type="submit">Cadastrar Carro</button>
+      </form>
+    </section>
+
+    <section id="associacoes" class="tab-content">
+      <h2>Associações Pessoa ↔ Carro</h2>
+      <form id="formAssociar">
+        <select id="selectPessoa" required>
+          <option value="" disabled selected>Selecione uma Pessoa</option>
+        </select>
+        <select id="selectCarro" required>
+          <option value="" disabled selected>Selecione um Carro</option>
+        </select>
+        <button type="submit">Associar</button>
+      </form>
+
+      <div id="associacoesContainer"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

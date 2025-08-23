@@ -145,7 +145,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\LAB-56\\Desktop\\atividades\\1-prisma\\generated\\prisma",
+      "value": "C:\\Users\\fatec258\\Desktop\\atividade-prisma\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -159,7 +159,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\LAB-56\\Desktop\\atividades\\1-prisma\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\fatec258\\Desktop\\atividade-prisma\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
